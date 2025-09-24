@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Work From Home Opportunities</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f4f4f4; padding:20px; }
+    .card { background:white; padding:20px; margin:20px auto; max-width:700px; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.1); }
+    h2 { color:#2c3e50; }
+    button { padding:10px 20px; margin:5px; border:none; background:#3498db; color:white; border-radius:5px; cursor:pointer; }
+    button:hover { background:#2980b9; }
+    .links { margin-top:20px; }
+    a { display:block; margin:5px 0; color:#27ae60; font-weight:bold; }
+    .disclaimer { font-size:12px; color:#555; margin-top:20px; }
+    label { font-weight:bold; }
+    input, select { width: 100%; padding:8px; margin-top:5px; margin-bottom:15px; border-radius:5px; border:1px solid #ccc; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Work From Home Registration</h2>
+    <form id="jobForm">
+      <label>Name:</label>
+      <input type="text" id="name" required>
+
+      <label>Age:</label>
+      <input type="number" id="age" required>
+
+      <label>Email:</label>
+      <input type="email" id="email" required>
+
+      <label>Select Work Category:</label>
+      <select id="category">
+        <option value="">--Choose--</option>
+        <option value="freelance">Freelancing</option>
+        <option value="teaching">Online Teaching</option>
+        <option value="typing">Typing & Data Entry</option>
+        <option value="survey">Surveys & Small Tasks</option>
+        <option value="custom">Custom (Write Your Interest)</option>
+      </select>
+
+      <div id="customInput" style="display:none;">
+        <label>Enter Your Interest:</label>
+        <input type="text" id="customField" placeholder="e.g. Content Writing, Delivery Job">
+      </div>
+
+      <button type="submit">Show Opportunities</button>
+    </form>
+
+    <div id="result" class="links"></div>
+    <p class="disclaimer">⚠️ Disclaimer: This site does not pay users. Payment is handled by the listed companies. Please verify each site before applying.</p>
+  </div>
+
+  <script>
+    const form = document.getElementById("jobForm");
+    const resultDiv = document.getElementById("result");
+    const categorySelect = document.getElementById("category");
+    const customInputDiv = document.getElementById("customInput");
+
+    // Job Database
+    const siteDB = {
+      "content writing": [
+        {name: "Fiverr", url: "https://www.fiverr.com"},
+        {name: "Upwork", url: "https://www.upwork.com"},
+        {name: "Freelancer India", url: "https://www.freelancer.in"}
+      ],
+      "graphic design": [
+        {name: "99Designs", url: "https://99designs.com"},
+        {name: "Fiverr", url: "https://www.fiverr.com"},
+        {name: "Designhill India", url: "https://www.designhill.com"}
+      ],
+      "virtual assistant": [
+        {name: "Belay", url: "https://belaysolutions.com"},
+        {name: "Upwork", url: "https://www.upwork.com"},
+        {name: "Freelancer India", url: "https://www.freelancer.in"}
+      ],
+      "delivery": [
+        {name: "Zomato Careers", url: "https://careers.zomato.com"},
+        {name: "Swiggy Jobs", url: "https://careers.swiggy.com"},
+        {name: "Dunzo", url: "https://www.dunzo.com/careers"}
+      ],
+      "customer support": [
+        {name: "Amazon Jobs India", url: "https://www.amazon.jobs/en/locations/india"},
+        {name: "Teleperformance India", url: "https://www.teleperformance.com/en-us/careers/"},
+        {name: "Concentrix India", url: "https://careers.concentrix.com/global/en"}
+      ],
+      "data entry": [
+        {name: "Clickworker", url: "https://www.clickworker.com"},
+        {name: "Rev", url: "https://www.rev.com"},
+        {name: "Remotasks", url: "https://remotasks.com"}
+      ],
+      "teaching": [
+        {name: "Vedantu", url: "https://www.vedantu.com"},
+        {name: "Tutor India", url: "https://www.tutorindia.net"},
+        {name: "Preply", url: "https://preply.com"}
+      ],
+      "surveys": [
+        {name: "Swagbucks", url: "https://www.swagbucks.com"},
+        {name: "ySense", url: "https://www.ysense.com"},
+        {name: "InboxDollars", url: "https://www.inboxdollars.com"}
+      ]
+    };
+
+    // Show/hide custom input
+    categorySelect.addEventListener("change", function() {
+      if(this.value === "custom") {
+        customInputDiv.style.display = "block";
+      } else {
+        customInputDiv.style.display = "none";
+      }
+    });
+
+    // Handle form submission
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const category = categorySelect.value;
+      let links = "";
+
+      if(category === "freelance") {
+        links = siteDB["content writing"].map(site => `<a href="${site.url}" target="_blank">${site.name}</a>`).join("");
+      } else if(category === "teaching") {
+        links = siteDB["teaching"].map(site => `<a href="${site.url}" target="_blank">${site.name}</a>`).join("");
+      } else if(category === "typing") {
+        links = siteDB["data entry"].map(site => `<a href="${site.url}" target="_blank">${site.name}</a>`).join("");
+      } else if(category === "survey") {
+        links = siteDB["surveys"].map(site => `<a href="${site.url}" target="_blank">${site.name}</a>`).join("");
+      } else if(category === "custom") {
+        const userInput = document.getElementById("customField").value.toLowerCase();
+        let foundLinks = "";
+
+        for (let key in siteDB) {
+          if(userInput.includes(key)) {
+            foundLinks += `<h4>${key.toUpperCase()} Jobs:</h4>`;
+            foundLinks += siteDB[key].map(site => `<a href="${site.url}" target="_blank">${site.name}</a>`).join("");
+          }
+        }
+
+        if(foundLinks) {
+          links = foundLinks;
+        } else {
+          links = `<p>❌ No specific match found. Try these general freelance sites:</p>
+            <a href="https://www.fiverr.com" target="_blank">Fiverr</a>
+            <a href="https://www.upwork.com" target="_blank">Upwork</a>`;
+        }
+      }
+
+      resultDiv.innerHTML = `<h3>Trusted Sites:</h3>${links}`;
+    });
+  </script>
+</body>
+</html>
